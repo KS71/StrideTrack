@@ -10,7 +10,7 @@ interface NavigationProps {
 const Navigation: React.FC<NavigationProps> = ({ currentView, onChange }) => {
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 bg-white border-t-[3px] border-black flex justify-between items-center shadow-hard-reverse z-30 pb-[env(safe-area-inset-bottom)]"
+      className="fixed bottom-0 left-0 right-0 mx-auto max-w-md bg-white border-t-[3px] border-black flex justify-between items-center shadow-hard-reverse z-30 pb-[env(safe-area-inset-bottom)]"
     >
       <div className="w-full flex justify-between items-center px-4 py-1.5">
         <button

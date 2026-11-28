@@ -94,6 +94,9 @@ To run the project locally on your own machine:
 
 ## 👨‍💻 Development & History
 
+**v2.6.2:**
+- **Foldables, Tablets & Landscape:** Meets Google Play's "Adaptive ready" (Tier 3) quality standard. Dashboard, Log Walk and Set Target grow with their content and scroll in short windows (phone in landscape, split-screen) instead of being squeezed or cut off (`short:` variant in `index.css`). The bottom navigation and toasts follow the app column on wide screens, and the app keeps clear of side system bars and camera cutouts in landscape. Open items and deadlines are tracked in `PLAY_ADAPTIVE_KRAV.md`.
+
 **v2.6.1:**
 - **Monthly Chart:** Yearly Progress replaces the 12 month boxes with a bar chart of distance per month in the app's style: yellow bars, green when the monthly goal was reached, a dashed line for the current monthly goal, the current month framed and future months as dashed stubs. Plain SVG, no chart library.
 - **This Year Stats:** 14 colour-coded tiles under the chart: walks, distance, walks per week, average per walk/day/week/month, longest walk, best month, best week, goal months reached, active days, longest streak and distance compared to the same date last year. Pink = counts, yellow = distance, green = records, teal = consistency.

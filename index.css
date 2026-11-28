@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* "short:" = short windows (phone in landscape, split-screen, small free-form
+   windows). The one-screen layouts then grow with their content and scroll
+   instead of squeezing or clipping (Google Play adaptive quality, Tier 3). */
+@custom-variant short (@media (max-height: 540px));
+
 /* Space Grotesk (SIL Open Font License) bundled locally so the app works
    offline and never contacts Google Fonts. Variable font, weights 300-700;
    heavier weights (font-black) are synthesized by the browser. */

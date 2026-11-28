@@ -95,7 +95,7 @@ const LogWalk: React.FC<LogWalkProps> = ({ onCancel, onSave, units, currentView,
   const unitLabel = getUnitLabel(units);
 
   return (
-    <div className="flex flex-col h-full bg-background-light font-display">
+    <div className="flex flex-col h-full short:h-auto short:min-h-full bg-background-light font-display">
       <header className="flex justify-between items-center px-6 pt-8 pb-2 shrink-0">
         <h1 className="text-2xl font-black text-black uppercase tracking-wider">{isEditing ? 'Edit Walk' : 'Log Walk'}</h1>
         <button

@@ -91,7 +91,7 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setView, setPeriod, units,
     const sundayIndex = weekStart === 'monday' ? 6 : 0;
 
     return (
-        <div className="flex flex-col h-full bg-background-light">
+        <div className="flex flex-col h-full short:h-auto short:min-h-full bg-background-light">
             {/* Header - removed */}
 
             <main className="flex-1 min-h-0 flex flex-col justify-center px-4 py-3 gap-3">
@@ -251,7 +251,7 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setView, setPeriod, units,
                 </div>
 
                 {/* Consistency / Heatmap - Compact */}
-                <div className="flex-1 min-h-0 max-h-72 flex flex-col gap-2">
+                <div className="flex-1 min-h-0 max-h-72 short:flex-none short:h-60 flex flex-col gap-2">
                     <div className="flex justify-between items-center">
                         <div className="bg-black text-white px-2 py-0.5 border-[3px] border-black">
                             <h2 className="text-xs font-black uppercase tracking-wider">Consistency</h2>

@@ -886,7 +886,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="bg-background-light min-h-screen text-black font-display overflow-hidden">
+    <div className="bg-background-light min-h-screen text-black font-display overflow-hidden pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       {/* Main Content Area */}
       <div 
         className="max-w-md mx-auto relative min-h-screen bg-background-light shadow-2xl flex flex-col border-x-4 border-black"

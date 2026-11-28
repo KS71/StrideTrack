@@ -153,7 +153,7 @@ export const DialogProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
       {/* Toasts, stacked above the bottom navigation */}
       {toasts.length > 0 && (
-        <div className="fixed left-4 right-4 z-[90] flex flex-col gap-2 pointer-events-none" style={{ bottom: 'calc(96px + env(safe-area-inset-bottom))' }}>
+        <div className="fixed left-4 right-4 mx-auto max-w-sm z-[90] flex flex-col gap-2 pointer-events-none" style={{ bottom: 'calc(96px + env(safe-area-inset-bottom))' }}>
           {toasts.map(t => (
             <div
               key={t.id}
