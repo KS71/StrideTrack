@@ -94,6 +94,13 @@ To run the project locally on your own machine:
 
 ## 👨‍💻 Development & History
 
+**v2.6.3:**
+- **Year Picker:** Yearly Progress can now show earlier years. Weeks, monthly chart and all key numbers follow the selected year. Shown once there are walks from more than one year.
+- **Compare Years:** New section at the bottom of Yearly Progress with distance, number of walks and yearly goal for every year, green when the goal was reached.
+- **Same Time Last Year:** New section at the top of Yearly Progress comparing the distance walked by today's date with the same date last year, green when ahead and red when behind. Hidden when there are no walks from the year before. The "vs last year" tile is replaced by "Yearly goal" in percent.
+- **Green Weeks:** Weeks where the weekly goal was reached are now green instead of yellow, matching "Goal reached" in the monthly chart.
+- **Fix:** The day of the year was counted one too high, which skewed ahead/behind and daily averages for the yearly goal.
+
 **v2.6.2:**
 - **Foldables, Tablets & Landscape:** Meets Google Play's "Adaptive ready" (Tier 3) quality standard. Dashboard, Log Walk and Set Target grow with their content and scroll in short windows (phone in landscape, split-screen) instead of being squeezed or cut off (`short:` variant in `index.css`). The bottom navigation and toasts follow the app column on wide screens, and the app keeps clear of side system bars and camera cutouts in landscape. Open items and deadlines are tracked in `PLAY_ADAPTIVE_KRAV.md`.
 

@@ -21,11 +21,12 @@ export const getDayOfPeriod = (period: Period, date: Date = new Date(), weekStar
   }
   if (period === 'month') return date.getDate();
 
-  const start = new Date(date.getFullYear(), 0, 0);
-  const diff = date.getTime() - start.getTime();
-  const oneDay = 1000 * 60 * 60 * 24;
-  return Math.floor(diff / oneDay) + 1;
+  return getDayOfYear(date);
 };
+
+/** 1-based day of the year (1 Jan = 1). Compares calendar dates, so time of day and DST don't matter. */
+export const getDayOfYear = (date: Date): number =>
+  Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 1)) / 86400000) + 1;
 
 const isDateInPeriod = (dateStr: string, period: Period, weekStart: 'monday' | 'sunday' = 'monday'): boolean => {
   const date = new Date(dateStr);
@@ -171,4 +172,45 @@ export const timeAgo = (iso: string | undefined | null, now: Date = new Date()):
   const days = Math.round(hours / 24);
   if (days === 1) return 'yesterday';
   return `${days} days ago`;
+};
+
+export interface YearSummary {
+  year: number;
+  distance: number;       // km, whole year (so far)
+  distanceToDate: number; // km, 1 Jan up to today's date in that year
+  walks: number;
+  goal: number;           // km, the yearly goal that applied at the end of that year
+  goalReached: boolean;
+}
+
+/** One entry per year with walks, plus the current year. Newest first. */
+export const getYearSummaries = (state: AppState, now: Date = new Date()): YearSummary[] => {
+  const currentYear = now.getFullYear();
+  const byYear = new Map<number, WalkLog[]>([[currentYear, []]]);
+  for (const log of state.logs) {
+    const year = new Date(log.date).getFullYear();
+    if (!(year <= currentYear)) continue; // also skips invalid dates
+    if (!byYear.has(year)) byYear.set(year, []);
+    byYear.get(year)!.push(log);
+  }
+
+  const sum = (logs: WalkLog[]) => logs.reduce((acc, log) => acc + log.distance, 0);
+
+  return Array.from(byYear.entries())
+    .sort((a, b) => b[0] - a[0])
+    .map(([year, logs]) => {
+      const cutoff = new Date(year, now.getMonth(), now.getDate(), 23, 59, 59, 999);
+      const distance = sum(logs);
+      const goal = year === currentYear
+        ? state.goals.year
+        : getGoalForDate(new Date(year, 11, 31, 23, 59, 59, 999), state).year;
+      return {
+        year,
+        distance,
+        distanceToDate: sum(logs.filter(log => new Date(log.date) <= cutoff)),
+        walks: logs.length,
+        goal,
+        goalReached: goal > 0 && distance >= goal
+      };
+    });
 };
